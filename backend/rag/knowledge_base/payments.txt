@@ -1,0 +1,9 @@
+SmartDesk Store - Payment Policy
+
+SmartDesk Store accepts UPI, debit cards, credit cards and net banking.
+
+If a payment is deducted but the order is not confirmed, customers should wait up to 24 hours for automatic status reconciliation.
+
+If the amount is not credited back or the order is still not confirmed after 24 hours, customers should contact support with their transaction ID.
+
+If a customer is charged twice for the same order, the duplicate charge should be investigated by the payment support team.

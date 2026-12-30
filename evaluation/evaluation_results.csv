@@ -1,0 +1,31 @@
+query,expected_category,predicted_category,category_correct,expected_intent,predicted_intent,intent_correct,expected_priority,predicted_priority,priority_correct,category_confidence,intent_confidence,needs_review,processing_time_seconds
+I need to register for a new account,ACCOUNT,ACCOUNT,True,create_account,create_account,True,Low,Low,True,0.991089642514372,0.9184637318073162,False,0.0341
+Please remove my account and its details,ACCOUNT,ACCOUNT,True,delete_account,delete_account,True,Low,Low,True,0.9937707381199206,0.7576858311262067,False,0.0188
+I want to update my registered email address,ACCOUNT,SHIPPING,False,edit_account,change_shipping_address,False,Low,Low,True,0.8417884834676144,0.8866568461159992,False,0.0161
+I forgot my password and cannot sign in,ACCOUNT,ACCOUNT,True,recover_password,recover_password,True,Medium,Medium,True,0.9229983802735667,0.6921544375227682,False,0.0203
+The registration form keeps showing an error,ACCOUNT,ACCOUNT,True,registration_problems,registration_problems,True,Medium,Medium,True,0.9352314595341088,0.8684516236965443,False,0.022
+Can I use a different account for my orders,ACCOUNT,ACCOUNT,True,switch_account,create_account,False,Low,Low,True,0.9422505837964418,0.2850726713377429,False,0.0203
+Will I have to pay anything if I cancel now,CANCEL,REFUND,False,check_cancellation_fee,cancel_order,False,Medium,Medium,True,0.28552997883625353,0.2644262499645109,False,0.104
+I need to speak with someone from your support team,CONTACT,CONTACT,True,contact_customer_service,contact_human_agent,False,Medium,Medium,True,0.9824504167191943,0.8443078580729351,False,0.038
+Please connect me to a real support representative,CONTACT,CONTACT,True,contact_human_agent,contact_customer_service,False,Medium,Medium,True,0.4751853842343338,0.29736982926322797,False,0.121
+What delivery methods are available for my purchase,DELIVERY,DELIVERY,True,delivery_options,delivery_options,True,Low,Low,True,0.9661037376067664,0.9422182746808457,False,0.0261
+How many days does delivery usually require,DELIVERY,DELIVERY,True,delivery_period,delivery_options,False,Medium,Medium,True,0.4043315982945777,0.13681090434759624,True,0.0201
+I am unhappy with the service I received,FEEDBACK,FEEDBACK,True,complaint,complaint,True,Medium,Medium,True,0.2553342513327851,0.146658181332144,True,0.0217
+Where can I leave feedback about my purchase,FEEDBACK,FEEDBACK,True,review,review,True,Low,Low,True,0.9320957952972514,0.9540568287779059,False,0.0179
+Can you explain the charges listed on my invoice,INVOICE,INVOICE,True,check_invoice,check_invoice,True,Low,Low,True,0.5082943562331286,0.2211936489650552,True,0.0186
+I need a copy of the bill for my recent purchase,INVOICE,INVOICE,True,get_invoice,check_invoice,False,Low,Low,True,0.5426091639520191,0.41617766829035185,False,0.0199
+Please stop the order I placed yesterday,ORDER,ORDER,True,cancel_order,track_order,False,Medium,Medium,True,0.8253732216571843,0.1791963763587559,True,0.0199
+I selected the wrong size and need to modify my order,ORDER,ORDER,True,change_order,change_shipping_address,False,Medium,Medium,True,0.418767493085955,0.4173058152204445,False,0.0183
+How do I purchase an item from your store,ORDER,ORDER,True,place_order,place_order,True,Low,Low,True,0.9206396604991643,0.7648348420737352,False,0.0206
+My parcel has not arrived and I need its tracking status,ORDER,REFUND,False,track_order,track_refund,False,Medium,Low,False,0.2797540530089342,0.5023532645556174,False,0.0199
+What payment options can I use at checkout,PAYMENT,PAYMENT,True,check_payment_methods,check_payment_methods,True,Low,Low,True,0.9820835493875472,0.9310321989575707,False,0.0234
+My card was charged two times for one purchase,PAYMENT,ORDER,False,payment_issue,place_order,False,High,High,True,0.3511736438044434,0.09785211941808805,True,0.1184
+What is the usual waiting period after a refund is approved,REFUND,REFUND,True,check_refund_policy,delivery_period,False,Medium,Medium,True,0.5718723632830816,0.35189379780955016,False,0.0174
+I returned the item but have not received my money,REFUND,REFUND,True,get_refund,get_refund,True,Medium,Low,False,0.6348085697191274,0.749384688222204,False,0.0204
+The refund status has not changed for several days,REFUND,REFUND,True,track_refund,track_refund,True,Medium,Medium,True,0.8179272180818431,0.7079114951741583,False,0.0234
+I entered an incorrect delivery address and need to correct it,SHIPPING,SHIPPING,True,change_shipping_address,change_shipping_address,True,Medium,Low,False,0.9862380086483635,0.905024802213817,False,0.0172
+How can I save my delivery address for future purchases,SHIPPING,SHIPPING,True,set_up_shipping_address,change_shipping_address,False,Low,Low,True,0.9594535334141384,0.598468590420098,False,0.0198
+Please unsubscribe me from promotional emails,SUBSCRIPTION,SUBSCRIPTION,True,newsletter_subscription,newsletter_subscription,True,Low,Low,True,0.25574678436280734,0.2596069113963888,False,0.0193
+Someone logged into my account and I did not authorize it,ACCOUNT,ACCOUNT,True,delete_account,contact_human_agent,False,Critical,Critical,True,0.8797667156944978,0.18419987927710946,True,0.0183
+The money was taken from my bank but the order failed,PAYMENT,REFUND,False,payment_issue,get_refund,False,High,High,True,0.28467548708689133,0.12168593070753483,True,0.0314
+My package is stuck and the expected delivery date has passed,ORDER,DELIVERY,False,track_order,delivery_period,False,High,High,True,0.786261089871875,0.4952587053140995,False,0.0248

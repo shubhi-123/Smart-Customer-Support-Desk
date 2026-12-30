@@ -1,0 +1,32 @@
+
+query,expected_category,expected_intent,expected_priority,expected_source
+"I need to register for a new account",ACCOUNT,create_account,Low,account_security.txt
+"Please remove my account and its details",ACCOUNT,delete_account,Low,account_security.txt
+"I want to update my registered email address",ACCOUNT,edit_account,Low,account_security.txt
+"I forgot my password and cannot sign in",ACCOUNT,recover_password,Medium,account_security.txt
+"The registration form keeps showing an error",ACCOUNT,registration_problems,Medium,account_security.txt
+"Can I use a different account for my orders",ACCOUNT,switch_account,Low,account_security.txt
+"Will I have to pay anything if I cancel now",CANCEL,check_cancellation_fee,Medium,cancellations.txt
+"I need to speak with someone from your support team",CONTACT,contact_customer_service,Medium,account_security.txt
+"Please connect me to a real support representative",CONTACT,contact_human_agent,Medium,account_security.txt
+"What delivery methods are available for my purchase",DELIVERY,delivery_options,Low,shipping.txt
+"How many days does delivery usually require",DELIVERY,delivery_period,Medium,shipping.txt
+"I am unhappy with the service I received",FEEDBACK,complaint,Medium,refunds.txt
+"Where can I leave feedback about my purchase",FEEDBACK,review,Low,refunds.txt
+"Can you explain the charges listed on my invoice",INVOICE,check_invoice,Low,payments.txt
+"I need a copy of the bill for my recent purchase",INVOICE,get_invoice,Low,payments.txt
+"Please stop the order I placed yesterday",ORDER,cancel_order,Medium,cancellations.txt
+"I selected the wrong size and need to modify my order",ORDER,change_order,Medium,cancellations.txt
+"How do I purchase an item from your store",ORDER,place_order,Low,payments.txt
+"My parcel has not arrived and I need its tracking status",ORDER,track_order,Medium,order_tracking.txt
+"What payment options can I use at checkout",PAYMENT,check_payment_methods,Low,payments.txt
+"My card was charged two times for one purchase",PAYMENT,payment_issue,High,payments.txt
+"What is the usual waiting period after a refund is approved",REFUND,check_refund_policy,Medium,refunds.txt
+"I returned the item but have not received my money",REFUND,get_refund,Medium,refunds.txt
+"The refund status has not changed for several days",REFUND,track_refund,Medium,refunds.txt
+"I entered an incorrect delivery address and need to correct it",SHIPPING,change_shipping_address,Medium,shipping.txt
+"How can I save my delivery address for future purchases",SHIPPING,set_up_shipping_address,Low,shipping.txt
+"Please unsubscribe me from promotional emails",SUBSCRIPTION,newsletter_subscription,Low,account_security.txt
+"Someone logged into my account and I did not authorize it",ACCOUNT,delete_account,Critical,account_security.txt
+"The money was taken from my bank but the order failed",PAYMENT,payment_issue,High,payments.txt
+"My package is stuck and the expected delivery date has passed",ORDER,track_order,High,order_tracking.txt

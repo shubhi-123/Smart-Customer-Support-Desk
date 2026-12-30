@@ -1,0 +1,10 @@
+{
+    "model": "intent",
+    "accuracy": 0.9977342945417096,
+    "macro_precision": 0.9977843983042342,
+    "macro_recall": 0.9970062742289677,
+    "macro_f1": 0.9973732401619686,
+    "training_time_seconds": 3.036530999990646,
+    "training_samples": 19419,
+    "testing_samples": 4855
+}

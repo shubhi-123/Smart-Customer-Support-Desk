@@ -1,0 +1,9 @@
+SmartDesk Store - Order Tracking
+
+Customers can track their orders using the tracking link sent to their registered email address after shipment.
+
+Customers can also check their order status using their order ID in the SmartDesk Store account.
+
+If tracking information has not been updated for more than 48 hours, customers should contact support with their order ID.
+
+If an order is marked as delivered but has not been received, the issue should be investigated by the delivery support team.

@@ -1,0 +1,9 @@
+SmartDesk Store - Account Security
+
+Customers should never share their passwords, OTPs or payment credentials with anyone.
+
+If a customer suspects unauthorized access to their account, the issue must be escalated to the security support team.
+
+Customers should reset their passwords immediately if they suspect their credentials have been compromised.
+
+Support staff must never ask customers to disclose their passwords or OTPs.

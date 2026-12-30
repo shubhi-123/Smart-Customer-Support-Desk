@@ -1,0 +1,10 @@
+{
+    "model": "category",
+    "accuracy": 0.9997940267765191,
+    "macro_precision": 0.9997674959311788,
+    "macro_recall": 0.9997686791579921,
+    "macro_f1": 0.9997677913562334,
+    "training_time_seconds": 2.0522334999986924,
+    "training_samples": 19419,
+    "testing_samples": 4855
+}
