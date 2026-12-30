@@ -148,6 +148,10 @@ python -m evaluation.evaluate_system
 
 Detailed predictions and evaluation results are saved in the `evaluation/` directory.
 
+<img width="1208" height="1215" alt="demo_ss1" src="https://github.com/user-attachments/assets/94fa1e0b-397d-4dfe-a36d-9995deef5f1e" />
+<img width="1208" height="1215" alt="demo_ss2" src="https://github.com/user-attachments/assets/4bafd0f9-f406-43a5-8477-8bc186bbbdc7" />
+
+
 ## Limitations and Future Improvements
 
 - Improve intent classification with more diverse and representative training examples.
@@ -163,6 +167,7 @@ SmartDesk currently demonstrates an end-to-end customer support automation workf
 
 Further improvements are planned to enhance classification reliability, response quality, and real-world usability.
 
----
 
 **Built with Python, React, Machine Learning, RAG, Google Gemini, and LangGraph.**
+
+
