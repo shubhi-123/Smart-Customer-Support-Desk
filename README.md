@@ -1,336 +1,168 @@
 
+# SmartDesk – Intelligent Customer Support Automation
 
-\# SmartDesk – Intelligent Customer Support Automation
+SmartDesk is an AI-powered customer support automation system that classifies customer tickets, assesses their priority, retrieves relevant support policies, and generates context-aware responses.
 
+It combines traditional Machine Learning with Retrieval-Augmented Generation (RAG) and LangGraph to automate the customer support workflow while maintaining human-review routing for tickets that require additional attention.
 
+## Features
 
-SmartDesk is an AI-powered customer support system that automates ticket classification, priority assessment, and policy-based response generation.
+- **Ticket Classification:** Predicts customer support categories and intents using TF-IDF and Logistic Regression.
+- **Priority Assessment:** Assigns Low, Medium, High, or Critical priority using rule-based logic.
+- **Knowledge Retrieval:** Retrieves relevant support policies using Sentence Transformers and FAISS.
+- **AI Response Generation:** Uses Google Gemini to generate context-aware responses grounded in retrieved policy information.
+- **Agent Workflow:** Uses LangGraph to coordinate classification, priority assessment, response generation, and human-review routing.
+- **Web Interface:** React-based dashboard for submitting and analysing customer support requests.
 
-
-
-It combines traditional machine learning with Retrieval-Augmented Generation (RAG) and LangGraph to process customer queries and generate context-aware responses.
-
-
-
-\## Features
-
-
-
-\- \*\*Ticket Classification:\*\* Predicts customer support categories and intents using TF-IDF and Logistic Regression.
-
-\- \*\*Priority Assessment:\*\* Assigns Low, Medium, High, or Critical priority using rule-based logic.
-
-\- \*\*Knowledge Retrieval:\*\* Retrieves relevant support policies using Sentence Transformers and FAISS.
-
-\- \*\*AI Response Generation:\*\* Uses Google Gemini to generate responses grounded in retrieved policy information.
-
-\- \*\*Agent Workflow:\*\* Uses LangGraph to coordinate classification, priority assessment, response generation, and human-review routing.
-
-\- \*\*Web Interface:\*\* React-based dashboard for submitting and analysing customer support requests.
-
-
-
-\## Tech Stack
-
-
+## Tech Stack
 
 | Component | Technologies |
-
 |---|---|
-
 | Machine Learning | Python, Scikit-learn, TF-IDF, Logistic Regression |
-
 | RAG | Sentence Transformers, FAISS |
-
 | LLM | Google Gemini |
-
 | Agent Workflow | LangGraph |
-
 | Backend | Flask, REST API |
-
 | Frontend | React, Vite, JavaScript |
-
 | Data Processing | Pandas, NumPy |
 
+## System Architecture
 
+The SmartDesk workflow follows these steps:
 
-\## System Architecture
+1. **Customer Query:** Customer submits a support request through the React dashboard.
+2. **API Request:** Flask receives the request through the REST API.
+3. **Ticket Classification:** The ML classifier predicts the ticket category and intent.
+4. **Priority Assessment:** Rule-based logic assigns an appropriate priority.
+5. **Workflow Orchestration:** LangGraph coordinates the next steps in the workflow.
+6. **Human Review:** Tickets requiring additional attention are flagged for human review.
+7. **Knowledge Retrieval:** The RAG pipeline retrieves relevant support policies from the FAISS vector store.
+8. **Response Generation:** Google Gemini generates a response using the retrieved policy context.
+9. **Result Display:** The classification, priority, and generated response are returned to the dashboard.
 
+## Machine Learning Evaluation
 
+The classification system was evaluated using 30 manually written customer queries.
 
-1\. Customer submits a support query through the React dashboard.
-
-2\. Flask receives the request through the REST API.
-
-3\. The ML classifier predicts the ticket category and intent.
-
-4\. Rule-based logic assigns ticket priority.
-
-5\. LangGraph determines the next workflow step.
-
-6\. If the ticket requires review, it is marked for human review.
-
-7\. Otherwise, the RAG pipeline retrieves relevant support policies from the FAISS vector store.
-
-8\. Gemini generates a response using the retrieved context.
-
-9\. The result is returned to the dashboard.
-
-
-
-\## Machine Learning Evaluation
-
-
-
-The classifier was evaluated using 30 manually written customer queries.
-
-
+### Model Performance
 
 | Metric | Baseline Model | Improved Model |
-
 |---|---:|---:|
-
-| Category Accuracy | 73.33% | 80.00% |
-
-| Category Macro F1 | 69.85% | 75.97% |
-
+| Category Accuracy | 73.33% | **80.00%** |
+| Category Macro F1 | 69.85% | **75.97%** |
 | Intent Accuracy | 46.67% | 46.67% |
-
-| Intent Macro F1 | 39.75% | 40.99% |
-
+| Intent Macro F1 | 39.75% | **40.99%** |
 | Priority Accuracy | 90.00% | 90.00% |
 
+### Model Improvement
 
+The improved classifier combines word-level and character-level TF-IDF features to capture both semantic patterns and variations in customer query wording.
 
-The improved classifier combines word-level and character-level TF-IDF features.
+**Evaluation Note:** These results are based on a small, manually created test set and should be treated as development-stage results rather than production performance estimates.
 
+The current evaluation covers ticket classification and priority assessment. RAG retrieval quality and generated response quality have not yet been quantitatively benchmarked.
 
+## Project Setup
 
-\*\*Evaluation note:\*\* These results are from a small manually created test set and should be treated as development-stage results, not a measure of production performance.
+### Prerequisites
 
+- Python
+- Node.js and npm
+- Google Gemini API Key
+- Git
 
-
-The evaluation currently covers classification and priority assessment. RAG retrieval quality and generated response quality have not been quantitatively benchmarked.
-
-
-
-\## Project Structure
-
-
-
-```text
-
-SmartDesk/
-
-├── backend/
-
-│   ├── agent/
-
-│   ├── data/
-
-│   ├── ml/
-
-│   ├── models/
-
-│   ├── rag/
-
-│   │   ├── knowledge\_base/
-
-│   │   └── vector\_store/
-
-│   ├── routes/
-
-│   ├── services/
-
-│   └── app.py
-
-├── evaluation/
-
-│   ├── manual\_test\_cases.csv
-
-│   ├── evaluate\_system.py
-
-│   ├── evaluation\_results.csv
-
-│   └── evaluation\_results\_baseline.csv
-
-├── frontend/
-
-├── .env
-
-├── .gitignore
-
-└── README.md
-
-```
-
-
-
-\## Setup and Installation
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the Repository
 
 ```bash
-
-git clone <repository-url>
-
-cd SmartDesk
-
+git clone https://github.com/shubhi-123/Smart-Customer-Support-Desk.git
+cd Smart-Customer-Support-Desk
 ```
 
-
-
-\### 2. Create and activate a virtual environment
-
-
+### 2. Create a Virtual Environment
 
 ```bash
-
 python -m venv venv
-
 ```
 
+Activate the environment.
 
-
-Windows PowerShell:
-
-
+**Windows PowerShell:**
 
 ```powershell
-
-.\\venv\\Scripts\\Activate.ps1
-
+.\venv\Scripts\Activate.ps1
 ```
 
-
-
-\### 3. Install backend dependencies
-
-
-
-```bash
-
-pip install -r backend/requirements.txt
-
-```
-
-
-
-\### 4. Configure environment variables
-
-
-
-Create a `.env` file in the project root:
-
-
-
-```env
-
-GEMINI\_API\_KEY=your\_gemini\_api\_key
-
-```
-
-
-
-\### 5. Start the backend
-
-
+### 3. Install Backend Dependencies
 
 From the project root:
 
+```bash
+pip install -r backend/requirements.txt
+```
 
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root directory.
+
+Add your Gemini API key:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+**Note:** Never commit your `.env` file or expose your API key publicly.
+
+### 5. Start the Backend
+
+From the project root:
 
 ```bash
-
 python -m backend.app
-
 ```
 
+The Flask backend will run at:
 
+```text
+http://127.0.0.1:5000
+```
 
-Backend runs at:
+### 6. Start the Frontend
 
-
-
-`http://127.0.0.1:5000`
-
-
-
-\### 6. Start the frontend
-
-
-
-Open another terminal:
-
-
+Open a separate terminal and navigate to the frontend directory:
 
 ```bash
-
 cd frontend
-
 npm install
-
 npm run dev
-
 ```
 
+Open the local URL displayed by Vite in your browser.
 
+## Running the Evaluation
 
-Open the local URL displayed by Vite.
-
-
-
-\## Evaluation
-
-
-
-To run the classification and priority evaluation:
-
-
+To evaluate ticket classification and priority assessment, run the following command from the project root:
 
 ```bash
-
-python -m evaluation.evaluate\_system
-
+python -m evaluation.evaluate_system
 ```
-
-
 
 Detailed predictions and evaluation results are saved in the `evaluation/` directory.
 
+## Limitations and Future Improvements
 
+- Improve intent classification with more diverse and representative training examples.
+- Implement actual human-agent assignment and notification functionality.
+- Introduce dedicated evaluation metrics for RAG retrieval and LLM-generated responses.
+- Expand the knowledge base beyond the current sample SmartDesk Store support policies.
+- Add persistent ticket storage and ticket history.
+- Integrate with real-world customer support platforms.
 
-\## Limitations and Future Improvements
+## Project Status
 
+SmartDesk currently demonstrates an end-to-end customer support automation workflow combining machine learning, RAG-based knowledge retrieval, LLM response generation, and agent workflow orchestration.
 
+Further improvements are planned to enhance classification reliability, response quality, and real-world usability.
 
-\- Intent classification can be improved with more diverse training examples.
+---
 
-\- Human-review routing currently marks tickets for review; it does not implement a real agent assignment or notification system.
-
-\- RAG retrieval and LLM response quality need a dedicated evaluation process.
-
-\- The current knowledge base contains sample SmartDesk Store support policies.
-
-\- Future improvements can include ticket history, persistent storage, and integration with a real customer support platform.
-
-
-
-\## Author
-
-
-
-\*\*Shubhi Narwaria\*\*
-
-
-
-B.Tech – Information Technology  
-
-IIIT Bhopal
-
-
-
+**Built with Python, React, Machine Learning, RAG, Google Gemini, and LangGraph.**
